@@ -112,3 +112,8 @@ fx.ease("scale", 2, 80, fx_ease_type.out_elastic).anim("alpha", 1)
 /// Step event:
 fx.play();
 ```
+---
+
+### Easings
+By calling `fx_ease(a, b, amt, type)` and passing one of `fx_ease_type` enum values, you can achieve below easings:
+![obraz](https://github.com/gmclan-org/gmfx_lib/assets/524094/03936a64-7d2b-4fe9-a0f1-dec13b389f6b)
