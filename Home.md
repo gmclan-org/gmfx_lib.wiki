@@ -116,4 +116,56 @@ fx.play();
 
 ### Easings
 By calling `fx_ease(a, b, amt, type)` and passing one of `fx_ease_type` enum values, you can achieve below easings:
+
 ![obraz](https://github.com/gmclan-org/gmfx_lib/assets/524094/03936a64-7d2b-4fe9-a0f1-dec13b389f6b)
+
+Available animations:
+
+```gml
+enum fx_ease_type {
+	linear,
+	
+	in_quad,
+	in_cubic,
+	in_quart,
+	in_quint,
+	
+	out_quad,
+	out_cubic,
+	out_quart,
+	out_quint,
+	
+	in_out_quad,
+	in_out_cubic,
+	in_out_quart,
+	in_out_quint,
+	
+	in_sine,
+	out_sine,
+	in_out_sine,
+	
+	in_expo,
+	out_expo,
+	in_out_expo,
+	
+	in_bounce,
+	out_bounce,
+	in_out_bounce,
+	
+	in_circ,
+	out_circ,
+	in_out_circ,
+	
+	in_back,
+	out_back,
+	in_out_back,
+	
+	in_elastic,
+	out_elastic,
+	in_out_elastic,
+	
+	smoothest_step,
+	smoother_step, 
+	smooth_step,   
+}
+```
