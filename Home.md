@@ -1,5 +1,7 @@
 Welcome to the gmfx_lib wiki!
 
+Video with example: https://imgur.com/a/jgzgM6w
+
 ## Creating animation chain:
 
 ```gml
