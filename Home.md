@@ -21,8 +21,13 @@ fx = new fx_animation({alpha: 0});
 > var current_alpha = params.alpha; // same as: fx.params.alpha;
 > ```
 
+You can then play it with:
+```gml
+fx.play();
+```
+
 ## Adding effect:
-There are 3 methods which can be used, all are chainable:
+There are 4 methods which can be used, all are chainable:
 
 ---
 ### `.anim("param" [, target_value , frames, func])`
