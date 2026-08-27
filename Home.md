@@ -21,40 +21,37 @@ fx = new fx_animation({alpha: 0});
 > var current_alpha = params.alpha; // same as: fx.params.alpha;
 > ```
 
-You can then play it with:
-```gml
-fx.play();
-```
-
 ## Adding effect:
-There are 4 methods which can be used, all are chainable:
+There are 3 methods which can be used, all are chainable:
 
 ---
-### `.anim("param" [, target_value , frames, func])`
+### `.anim("param" [, target_value , frames, delay, func])`
 
 Allows to set easiest target for that animation. By default param name (existing in `param` struct) is needed, rest is optional.
 By default, `target_value` is 0, `frames` is equal to current game speed (so 60 by default), and `func` is undefined.
 Func might be a function or script reference, which takes 3 arguments, similar to [`lerp`](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Maths_And_Numbers/Number_Functions/lerp.htm) function (first value, second value, amount of transition between first and second - doesn't need to be linear). By default animations will use GM built-in `lerp` if this arg is not provided.
 
+`delay` (default `0`) postpones the start of this specific animation by that many frames, counted within the current sequence. The param stays at its start value until the delay elapses. Use it to stagger or offset animations that share a sequence (e.g. start `scale` right away but let `alpha` catch up 10 frames later so they finish together, or hold a param unmoved before letting it animate at the end).
+
 ---
-### `.anim_more(["params"] [, target_value , frames, func])`
+### `.anim_more(["params"] [, target_value , frames, delay, func])`
 
 Same as above, but you can provide array of args (other values can't be arrays).
 
 ---
-### `.color("param"[, color, frames]);`
+### `.color("param"[, color, frames, delay]);`
 
 Alias for creating animation where `func` is equal to `merge_color`. By default color is white (c_white).
 
 ---
-### `.ease("param"[, value, frames, ease]);`
+### `.ease("param"[, value, frames, delay, ease]);`
 
 Alias for creating animation, where `func` is `fx_ease`, and (since `fx_ease` have 4 arguments), ease type is binded using `method()`.
 While `ease` is optional, if it is skipped, then normal `anim()` with no function is created.
 For ease types, `fx_ease_type` enum can be used (except of `fx_ease_type.__total` which is there to help get amount of available effects).
 
 > [!NOTE]
-> Remember, that in recent versions of GM you can skip arguments by putting coma, so doing `ease("alpha",,, fx_ease_type.out_elastic)` is valid (value will be set to `0`, and frames would be set to `60` by default)
+> Remember, that in recent versions of GM you can skip arguments by putting coma, so doing `ease("alpha",,,, fx_ease_type.out_elastic)` is valid (value will be set to `0`, frames to `60`, and delay to `0` by default)
 
 ---
 ### `.next()`
@@ -108,11 +105,11 @@ params = {
 };
 
 fx = new fx_animation(params);
-fx.ease("scale", 2, 80, fx_ease_type.out_elastic).anim("alpha", 1)
+fx.ease("scale", 2, 80,, fx_ease_type.out_elastic).anim("alpha", 1)
   .next()
-  .ease("scale", 1,,fx_ease_type.smoothest_step).color("color", #22ffff).ease("x", room_width-100,,fx_ease_type.in_out_back).anim("y", room_height-100).ease("angle", 90,,fx_ease_type.in_out_cubic)
+  .ease("scale", 1,,,fx_ease_type.smoothest_step).color("color", #22ffff).ease("x", room_width-100,,,fx_ease_type.in_out_back).anim("y", room_height-100).ease("angle", 90,,,fx_ease_type.in_out_cubic)
   .next()
-  .anim("scale", 0.5).anim("alpha", 0, 120).color("color", c_lime, 30).ease("angle", 360,,fx_ease_type.in_out_cubic)
+  .anim("scale", 0.5).anim("alpha", 0, 120).color("color", c_lime, 30).ease("angle", 360,,,fx_ease_type.in_out_cubic)
   .override(id) // enables sync with current instance
   .loop(); // enables loop
 
